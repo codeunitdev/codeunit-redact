@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeUnit Redact</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon">
+        <div>
+          <div class="brand-title">CodeUnit Redact</div>
+          <div class="brand-sub">Your data stays local. Always.</div>
+        </div>
+      </div>
+      <button id="helpBtn" class="icon-btn" title="Help">?</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings">Settings</button>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <div class="panel-label">Clipboard / Text</div>
+        <textarea id="inputText" placeholder="Paste text here, or click &quot;Read Clipboard&quot;…"></textarea>
+        <div class="row">
+          <button id="readClipboardBtn" class="btn secondary">Read Clipboard</button>
+          <button id="redactBtn" class="btn primary">Redact</button>
+        </div>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden>
+        <div class="panel-label">Redacted Result <span id="matchCount" class="badge">0</span></div>
+        <textarea id="outputText" readonly></textarea>
+        <div class="row">
+          <button id="copyBtn" class="btn primary">Copy Redacted</button>
+          <button id="restoreBtn" class="btn secondary">Restore Original</button>
+        </div>
+        <div id="matchList" class="match-list"></div>
+      </section>
+
+      <section class="panel">
+        <label class="switch"><input type="checkbox" id="autoCopy"> Redact automatically when I copy from web pages</label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-label">Auto-detect</div>
+        <div class="checkbox-grid" id="typeCheckboxes"><!-- populated by JS --></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-label">Custom terms (comma-separated)</div>
+        <input id="customTerms" type="text" placeholder="ProjectX, CEO, Acme Corp">
+      </section>
+
+      <section class="panel">
+        <div class="panel-label">Replacement style</div>
+        <div class="radio-row">
+          <label><input type="radio" name="style" value="type" checked> [TYPE]</label>
+          <label><input type="radio" name="style" value="x"> [XXXX]</label>
+          <label><input type="radio" name="style" value="lock"> 🔒</label>
+        </div>
+      </section>
+    </main>
+    <p class="by">By <a href="https://codeunit.org" target="_blank" rel="noopener">CodeUnit</a></p>
+
+    <footer class="footer">
+      <div class="footer-line">Love CodeUnit Redact?</div>
+      <div class="row">
+        <a class="btn ghost" id="donateLink" target="_blank" rel="noopener">❤️ Donate</a>
+        <a class="btn ghost" id="courseLink" target="_blank" rel="noopener">Free AI Safety Manual</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="lib/browser-polyfill.js"></script>
+  <script src="lib/compromise.js"></script>
+  <script src="config.js"></script>
+  <script src="src/redactor.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

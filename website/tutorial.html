@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CodeUnit Redact tutorial</title><style>body{font:17px/1.6 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#15171A;background:#FAFAF7}img{max-width:100%;height:auto;border-radius:10px}nav a{margin-right:16px}a{color:#2B4BDB}@media(prefers-color-scheme:dark){body{color:#F2F2EE;background:#0F1113}a{color:#7F97FF}}h1{line-height:1.2}</style><nav><a href=index.html>CodeUnit Redact</a><a href=tutorial.html>Tutorial</a><a href=privacy.html>Privacy</a></nav><h1>CodeUnit Redact tutorial</h1>
+<p>CodeUnit Redact hides personal data and secrets before you send text to a chatbot. It works in your browser. It can miss things, so read the result before you send it.</p>
+<h2>1. Install</h2>
+<p><strong>Chrome, Edge, Brave (from the zip):</strong> unzip, open <code>chrome://extensions</code>, turn on Developer mode, choose Load unpacked, select the folder.</p>
+<p><strong>Firefox 142+ (testing):</strong> open <code>about:debugging</code>, This Firefox, Load Temporary Add-on, select <code>manifest.json</code>.</p>
+<p>After installing, reload any tabs that were already open. Pin the icon to your toolbar.</p>
+<h2>2. Redact pasted text</h2>
+<ol>
+<li>Click the CodeUnit Redact icon.</li>
+<li>Paste your text, or click Read Clipboard.</li>
+<li>Click Redact.</li>
+<li>Check the result, then click Copy Redacted and paste it into your chatbot.</li>
+</ol>
+<p>Restore Original shows your text again while the popup is open.</p>
+<h2>3. Automatic protection when you copy</h2>
+<p>Copy text on a web page and CodeUnit Redact puts the redacted version on your clipboard, with a short notice. To copy something unchanged (an email address for a login, say), untick <strong>Redact automatically when I copy from web pages</strong>.</p>
+<p>This applies to copying from web pages only. Text from desktop apps, PDFs opened in the browser's viewer, or typed directly into a chatbot is not intercepted. Use the popup for those.</p>
+<p>You can also select text, right-click and choose <strong>Redact Selection &amp; Copy</strong>.</p>
+<h2>4. Choose what is redacted</h2>
+<p>Tick or untick categories in the popup. IP and MAC addresses start off. Add your own words (project or client names) under Custom terms.</p>
+<p>Choose the replacement style: [TYPE], [XXXX] or a lock.</p>
+<h2>5. Settings</h2>
+<ul>
+<li><strong>Templates:</strong> Legal, Medical, Financial or Everything.</li>
+<li><strong>Custom Patterns:</strong> add a regular expression. Press Check Safety, then Test in Sandbox, then Save.</li>
+<li><strong>Domain Rules:</strong> switch automatic redaction off on sites you trust.</li>
+<li><strong>Import / Export:</strong> back up or share your settings. Only import files from people you trust.</li>
+</ul>
+<h2>Known limits</h2>
+<ul>
+<li>Names are the weakest category. Unfamiliar names can be missed, including many non-Western names. "Priya Raghunathan" was missed in testing. Add important names to Custom terms.</li>
+<li>English only.</li>
+<li>Addresses are recognised in common US/UK street forms and Nigerian "Plot" forms only.</li>
+<li>It can over-redact: a date or amount you wanted to keep may be hidden.</li>
+<li>Obfuscation detection covers spaced digits, simple letter-for-number swaps and line breaks. It will not stop someone deliberately evading it.</li>
+</ul><footer><hr><p>codeunit;<br>CodeUnit Technologies Limited · <a href=https://codeunit.org>codeunit.org</a> · <a href=mailto:contact@codeunit.org>contact@codeunit.org</a> · <a href=https://x.com/CodeUnitSITTE>@CodeUnitSITTE</a></p></footer>

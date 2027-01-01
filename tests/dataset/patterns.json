@@ -1,0 +1,499 @@
+{
+  "customPatterns": [
+    {
+      "id": "cp_0001",
+      "label": "Project reference",
+      "pattern": "\\bPRJ-\\d{4,6}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0002",
+      "label": "Email",
+      "pattern": "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+      "flags": "gi",
+      "priority": 80,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0003",
+      "label": "IPv4",
+      "pattern": "\\b(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0004",
+      "label": "MAC address",
+      "pattern": "\\b(?:[0-9A-F]{2}[:-]){5}[0-9A-F]{2}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0005",
+      "label": "UUID",
+      "pattern": "\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0006",
+      "label": "US SSN format",
+      "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0007",
+      "label": "US ZIP plus four",
+      "pattern": "\\b\\d{5}-\\d{4}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0008",
+      "label": "US ZIP",
+      "pattern": "\\b(?:ZIP(?: code)?|postal code)\\s*[:#-]?\\s*\\d{5}(?:-\\d{4})?\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0009",
+      "label": "US phone",
+      "pattern": "(?<!\\d)(?:\\+1[ .-]?)?(?:\\(\\d{3}\\)|\\d{3})[ .-]\\d{3}[ .-]\\d{4}(?!\\d)",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0010",
+      "label": "UK phone",
+      "pattern": "(?<!\\d)(?:\\+44\\s?|0)(?:\\d[\\s-]?){9,10}\\d(?!\\d)",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0011",
+      "label": "Nigeria phone",
+      "pattern": "(?<!\\d)(?:\\+234|0)[\\s-]?[789]\\d{2}[\\s-]?\\d{3}[\\s-]?\\d{4}(?!\\d)",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0012",
+      "label": "International phone",
+      "pattern": "(?<!\\d)\\+[1-9]\\d{7,14}(?!\\d)",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0013",
+      "label": "UK postcode",
+      "pattern": "\\b[A-Z]{1,2}\\d[A-Z\\d]?\\s?\\d[A-Z]{2}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0014",
+      "label": "Canada postal code",
+      "pattern": "\\b[A-Z]\\d[A-Z]\\s?\\d[A-Z]\\d\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0015",
+      "label": "UK National Insurance format",
+      "pattern": "\\b[A-Z]{2}\\s?\\d{2}\\s?\\d{2}\\s?\\d{2}\\s?[A-D]\\b",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0016",
+      "label": "Nigeria BVN labeled",
+      "pattern": "\\bBVN\\s*[:#-]?\\s*\\d{11}\\b",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0017",
+      "label": "Nigeria NIN labeled",
+      "pattern": "\\b(?:NIN|National Identification Number)\\s*[:#-]?\\s*\\d{11}\\b",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0018",
+      "label": "Nigeria TIN labeled",
+      "pattern": "\\b(?:TIN|Tax Identification Number)\\s*[:#-]?\\s*\\d{8,14}\\b",
+      "flags": "gi",
+      "priority": 80,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0019",
+      "label": "Nigeria passport labeled",
+      "pattern": "\\b(?:passport(?: number| no\\.?)?)\\s*[:#-]?\\s*[A-Z]\\d{8}\\b",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0020",
+      "label": "Passport labeled",
+      "pattern": "\\bpassport(?:\\s+(?:number|no\\.?))?\\s*[:#-]?\\s*[A-Z0-9]{6,12}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0021",
+      "label": "Driver license labeled",
+      "pattern": "\\b(?:driver(?:\\x27s)? licen[cs]e|driving licen[cs]e)(?:\\s+(?:number|no\\.?))?\\s*[:#-]?\\s*[A-Z0-9-]{5,20}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0022",
+      "label": "National ID labeled",
+      "pattern": "\\b(?:national (?:id|identity)(?: number)?|government id)\\s*[:#-]?\\s*[A-Z0-9-]{6,24}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0023",
+      "label": "Tax ID labeled",
+      "pattern": "\\b(?:tax id|EIN|ITIN)\\s*[:#-]?\\s*\\d{2,3}-?\\d{2,3}-?\\d{4}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0024",
+      "label": "IBAN format",
+      "pattern": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]){11,30}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0025",
+      "label": "Card number format",
+      "pattern": "(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)",
+      "flags": "gi",
+      "priority": 90,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0026",
+      "label": "Bank account labeled",
+      "pattern": "\\b(?:bank account|account number|account no\\.?|NUBAN)\\s*[:#-]?\\s*\\d{10,18}\\b",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0027",
+      "label": "SWIFT BIC labeled",
+      "pattern": "\\b(?:SWIFT|BIC)\\s*[:#-]?\\s*[A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0028",
+      "label": "Routing number labeled",
+      "pattern": "\\b(?:routing(?: number)?|ABA)\\s*[:#-]?\\s*\\d{9}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0029",
+      "label": "Date of birth labeled",
+      "pattern": "\\b(?:DOB|date of birth|birth date)\\s*[:#-]?\\s*(?:\\d{1,2}[/-]\\d{1,2}[/-]\\d{4}|\\d{4}-\\d{2}-\\d{2})\\b",
+      "flags": "gi",
+      "priority": 75,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0030",
+      "label": "ISO date",
+      "pattern": "\\b\\d{4}-\\d{2}-\\d{2}\\b",
+      "flags": "gi",
+      "priority": 30,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0031",
+      "label": "Slash date",
+      "pattern": "\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
+      "flags": "gi",
+      "priority": 30,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0032",
+      "label": "Person name labeled",
+      "pattern": "\\b(?:full name|patient name|employee name|name)\\s*[:=]\\s*[A-Z][A-Z\\x27-]*(?:\\s+[A-Z][A-Z\\x27-]*){1,4}\\b",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0033",
+      "label": "Address labeled",
+      "pattern": "\\b(?:home address|street address|residential address|address)\\s*[:=]\\s*[^\\r\\n;]{5,120}",
+      "flags": "gi",
+      "priority": 75,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0034",
+      "label": "Street address",
+      "pattern": "\\b\\d{1,6}\\s+(?:[A-Z0-9.-]+\\s+){1,5}(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|close|crescent)\\b\\.?",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0035",
+      "label": "Medical record labeled",
+      "pattern": "\\b(?:MRN|medical record(?: number)?)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0036",
+      "label": "Patient ID labeled",
+      "pattern": "\\b(?:patient id)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0037",
+      "label": "Health insurance ID labeled",
+      "pattern": "\\b(?:insurance (?:id|number)|policy (?:id|number))\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0038",
+      "label": "Employee ID labeled",
+      "pattern": "\\b(?:employee (?:id|number))\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0039",
+      "label": "Student ID labeled",
+      "pattern": "\\b(?:student (?:id|number))\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0040",
+      "label": "Case number labeled",
+      "pattern": "\\b(?:case (?:id|number|no\\.?))\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0041",
+      "label": "Vehicle plate labeled",
+      "pattern": "\\b(?:(?:license|registration) plate)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0042",
+      "label": "VIN labeled",
+      "pattern": "\\b(?:VIN|vehicle identification number)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0043",
+      "label": "Certificate ID labeled",
+      "pattern": "\\b(?:certificate (?:id|number))\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0044",
+      "label": "Username labeled",
+      "pattern": "\\b(?:username|user id)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0045",
+      "label": "Password labeled",
+      "pattern": "\\b(?:password|passphrase)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0046",
+      "label": "API key labeled",
+      "pattern": "\\b(?:api key|access token|secret key)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0047",
+      "label": "Medical condition labeled",
+      "pattern": "\\b(?:diagnosis|medical condition)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0048",
+      "label": "Medication labeled",
+      "pattern": "\\b(?:medication)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0049",
+      "label": "Sensitive characteristic labeled",
+      "pattern": "\\b(?:religion|ethnicity|sexual orientation|political affiliation)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0050",
+      "label": "Salary labeled",
+      "pattern": "\\b(?:salary|annual income)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0051",
+      "label": "Confidential reference labeled",
+      "pattern": "\\b(?:confidential reference|internal reference)\\s*[:=]\\s*[^\\r\\n;,]{2,80}",
+      "flags": "gi",
+      "priority": 70,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0052",
+      "label": "Bearer token",
+      "pattern": "\\bBearer\\s+[A-Za-z0-9._~-]{8,}",
+      "flags": "gi",
+      "priority": 85,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0053",
+      "label": "URL",
+      "pattern": "https?://[^\\s<>\"\\x27]+",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0054",
+      "label": "Social handle",
+      "pattern": "(?<![\\w@])@[A-Z0-9_]{2,30}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    },
+    {
+      "id": "cp_0055",
+      "label": "Masked identifier",
+      "pattern": "\\b(?:\\*{2,}|X{2,})[- ]?\\d{4}\\b",
+      "flags": "gi",
+      "priority": 45,
+      "validators": [],
+      "enabled": true
+    }
+  ]
+}

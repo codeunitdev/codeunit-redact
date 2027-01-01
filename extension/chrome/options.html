@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeUnit Redact Settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>CodeUnit Redact Settings</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="templates">Templates</button>
+      <button class="tab-btn" data-tab="custompatterns">Custom Patterns</button>
+      <button class="tab-btn" data-tab="domains">Domain Rules</button>
+      <button class="tab-btn" data-tab="importexport">Import / Export</button>
+      <button class="tab-btn" data-tab="advanced">Advanced</button>
+      <button class="tab-btn" data-tab="help">Help</button>
+    </div>
+
+    <section class="tab-panel active" id="tab-templates">
+      <p class="hint">Apply a preset bundle of detection types tuned for a specific field. This overwrites your current type selection in the popup.</p>
+      <div class="template-grid">
+        <div class="template-card">
+          <h3>Legal</h3>
+          <p>Names, dates, case numbers, addresses, SSNs.</p>
+          <button class="btn primary" data-template="legal">Apply</button>
+        </div>
+        <div class="template-card">
+          <h3>Medical</h3>
+          <p>Names, dates, addresses, employee/badge IDs, SSNs.</p>
+          <button class="btn primary" data-template="medical">Apply</button>
+        </div>
+        <div class="template-card">
+          <h3>Financial</h3>
+          <p>Credit cards, IBAN, routing numbers, amounts, SSNs.</p>
+          <button class="btn primary" data-template="financial">Apply</button>
+        </div>
+        <div class="template-card">
+          <h3>Everything</h3>
+          <p>Enable every detector, including IP/MAC addresses.</p>
+          <button class="btn primary" data-template="everything">Apply</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-custompatterns">
+      <p class="hint">
+        Add a new PII pattern without touching any code — describe it as data (a regex, a label, and which
+        built-in checks it must also pass), not as a script. Every pattern is run through a safety linter before
+        it's saved, and you can test it against sample text in an isolated sandbox with a hard timeout before
+        turning it on.
+      </p>
+
+      <div id="customPatternList" class="rule-list"></div>
+
+      <h3 class="sub-heading">Add a pattern</h3>
+      <div class="field-row">
+        <label for="cpLabel">Label</label>
+        <input id="cpLabel" type="text" placeholder="e.g. PROJECT CODE">
+      </div>
+      <div class="field-row">
+        <label for="cpPattern">Regex pattern</label>
+        <input id="cpPattern" type="text" placeholder="e.g. \bPRJ-\d{4,6}\b">
+      </div>
+      <div class="field-row">
+        <label for="cpFlags">Flags</label>
+        <input id="cpFlags" type="text" value="gi" placeholder="gi">
+      </div>
+      <div class="field-row">
+        <label>Also require</label>
+        <label class="inline-check"><input type="checkbox" id="cpRequireDigit"> Contains a digit</label>
+        <label class="inline-check"><input type="checkbox" id="cpRequireLetter"> Contains a letter</label>
+        <label class="inline-check"><input type="checkbox" id="cpLuhn"> Passes Luhn checksum (card-like numbers)</label>
+      </div>
+
+      <div class="row">
+        <button id="cpLintBtn" class="btn secondary">Check Safety</button>
+        <button id="cpTestBtn" class="btn secondary">Test in Sandbox</button>
+        <button id="cpSaveBtn" class="btn primary">Save Pattern</button>
+        <button id="cpCancelEditBtn" class="btn secondary" hidden>Cancel edit</button>
+      </div>
+
+      <div id="cpLintResult" class="lint-result" hidden></div>
+
+      <div class="field-row" style="margin-top:14px;">
+        <label for="cpTestText">Sample text to test against</label>
+      </div>
+      <textarea id="cpTestText" placeholder="Paste sample text here to test your pattern against it…"></textarea>
+      <div id="cpTestResult" class="lint-result" hidden></div>
+    </section>
+
+    <section class="tab-panel" id="tab-domains">
+      <p class="hint">Set per-site rules. For example, disable auto-redaction entirely on your own trusted internal tools, or force it on for public LLM chat sites.</p>
+      <div id="domainRuleList" class="rule-list"></div>
+      <div class="row">
+        <input id="domainInput" type="text" placeholder="example.com">
+        <select id="domainAction">
+          <option value="enabled">Always redact here</option>
+          <option value="disabled">Never redact here</option>
+        </select>
+        <button id="addDomainBtn" class="btn primary">Add Rule</button>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-importexport">
+      <p class="hint">Export your settings (enabled types, custom terms, domain rules) as JSON to back up or share with a teammate.</p>
+      <div class="row">
+        <button id="exportBtn" class="btn primary">Export Settings</button>
+        <button id="importBtn" class="btn secondary">Import Settings</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <textarea id="exportOutput" readonly placeholder="Exported JSON will appear here…"></textarea>
+    </section>
+
+    <section class="tab-panel" id="tab-advanced">
+      <label class="switch-row">
+        <input type="checkbox" id="donationBanner">
+        Show donation banner in popup
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="courseBanner">
+        Show AI Safety Manual link in popup
+      </label>
+      <div class="field-row">
+        <label for="courseUrl">Manual page URL</label>
+        <input id="courseUrl" type="text" placeholder="https://codeunit.org/ai-governance-manual">
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="autoPaste">
+        Redact automatically before pasting (experimental, off by default)
+      </label>
+      <button id="saveAdvancedBtn" class="btn primary">Save</button>
+    </section>
+
+    <section class="tab-panel" id="tab-help">
+      <h2 class="sub-heading">What CodeUnit Redact does</h2>
+      <p>It finds personal data and secrets in text and replaces them with labels such as [EMAIL] or [NAME]. It runs in your browser. Your text is not sent anywhere.</p>
+      <h2 class="sub-heading">Redacting text</h2>
+      <ol>
+        <li>Paste text into the box in the popup, or click Read Clipboard.</li>
+        <li>Click Redact. Check the result and the list of what was found.</li>
+        <li>Click Copy Redacted and paste the safe version into your chatbot.</li>
+      </ol>
+      <p class="hint">Example: "Email jane.doe@example.com" becomes "Email [EMAIL]".</p>
+      <h2 class="sub-heading">Automatic redaction</h2>
+      <ul>
+        <li><strong>Copy from web pages:</strong> when you copy selected text, the copied version is already redacted. Turn it off in the popup.</li>
+        <li><strong>Paste (experimental):</strong> turn on in Advanced. Text you paste into a text field or editor is checked first. Ordinary text is untouched. If the text can't be inserted, nothing is pasted, and you'll see a message.</li>
+        <li><strong>Right-click:</strong> select text on a page, right-click, then choose "Redact Selection &amp; Copy".</li>
+      </ul>
+      <h2 class="sub-heading">Choosing what to detect</h2>
+      <p>The popup lists every type. Tick the ones you need. Templates (Legal, Medical, Financial, Everything) set a group at once. IP and MAC addresses are off by default because they can be common in ordinary text.</p>
+      <h2 class="sub-heading">Custom terms</h2>
+      <p>Type words to always redact, separated by commas, for example: ProjectX, Acme Corp. Matching is not case-sensitive.</p>
+      <h2 class="sub-heading">Custom patterns</h2>
+      <p>A custom pattern is a label plus a regular expression. Regular expressions use JavaScript syntax.</p>
+      <ol>
+        <li>Enter a label, for example PROJECT CODE.</li>
+        <li>Enter the pattern, for example <code>\bPRJ-\d{4,6}\b</code>. This matches PRJ- followed by 4 to 6 digits.</li>
+        <li>Optionally tick the checks it must also pass (contains a digit, contains a letter, passes Luhn for card-like numbers).</li>
+        <li>Click Check Safety. Then click Test in Sandbox with sample text.</li>
+        <li>Click Save Pattern. To change a saved pattern, click Edit, make your change, and click Update Pattern.</li>
+      </ol>
+      <p>Patterns that repeat a group containing a quantifier or "|", such as (a|a)* or (\w+\s?)*, are refused. These can freeze the browser. Use a simpler pattern.</p>
+      <h2 class="sub-heading">Domain rules</h2>
+      <p>Use Domain Rules to always redact on one site, or never redact on another, such as your own internal tool.</p>
+      <h2 class="sub-heading">Troubleshooting</h2>
+      <ul>
+        <li><strong>Something was missed:</strong> unfamiliar names and unusual formats can be missed. Add the term as a custom term, or write a custom pattern.</li>
+        <li><strong>Something was over-redacted:</strong> turn off that type, or add a domain rule for that site.</li>
+        <li><strong>Copy or paste is not redacted:</strong> check the copy switch in the popup, or that the site has no "Never redact" rule.</li>
+        <li><strong>Paste says it could not insert:</strong> copy the redacted text from the popup instead.</li>
+        <li><strong>Pattern refused:</strong> the message says why. Simplify the pattern.</li>
+      </ul>
+      <h2 class="sub-heading">Known limitation: copy buttons on websites</h2>
+      <p>Redaction happens when you copy with Ctrl+C, the right-click Copy menu, or Redact Selection &amp; Copy. Some websites have their own copy button, such as a "Copy" icon next to a code block. Those buttons bypass the copy step, so the text is not redacted. Select the text and copy it another way instead.</p>
+      <h2 class="sub-heading">Privacy and security</h2>
+      <p>Redaction runs in your browser and uses no external service. Settings are kept in your browser's extension storage. The extension does not keep the text you redact. Uninstalling removes the settings. See the privacy policy on codeunit.org.</p>
+      <h2 class="sub-heading">Limits</h2>
+      <p>No tool finds every piece of sensitive data. Check the result before you send it. Names are checked for English text only.</p>
+    </section>
+
+    <p class="hint">Made by <a href="https://codeunit.org" target="_blank" rel="noopener">CodeUnit Technologies Limited</a> · contact@codeunit.org</p>
+    <div id="saveToast" class="toast" hidden>Saved ✓</div>
+  </div>
+  <script src="lib/browser-polyfill.js"></script>
+  <script src="lib/compromise.js"></script>
+  <script src="src/redactor.js"></script>
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

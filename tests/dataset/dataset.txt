@@ -1,0 +1,303 @@
+REDACTION TOOL TESTING – COMPREHENSIVE SYNTHETIC TEST DATASET
+============================================================
+Version 1.0 | UTF-8 plain text | Synthetic test fixtures
+
+PURPOSE
+Exercise detection, masking, replacement, overlap handling and false positives.
+All records are fictional or constructed test strings. Numeric identifiers may
+accidentally resemble real identifiers; never use them for transactions or identity verification.
+Domains under example.com, example.org and example.net are reserved for examples.
+Expected behavior: redact sensitive values according to policy; labels may also
+be matched by label-based patterns. Exact matches depend on flags and validators.
+
+01. PROJECT REFERENCES
+Project reference: PRJ-1234
+Project reference: PRJ-123456
+Project reference: prj-56789
+Negative controls: PRJ-123; PRJ-1234567; XPRJ-1234; PROJECT-1234
+
+02. PERSONAL NAMES
+Full name: Amina Bello
+Patient name: Chidi Okafor
+Employee name: Adaeze Musa
+Name: Ibrahim Danladi
+Full name: Mary Jane Carter
+Full name: Jean-Luc Martin
+Full name: O'Connor James
+Full name: José García
+Full name: Chiamaka Nwosu
+Unlabelled names: Amina Bello met James Carter.
+Negative controls: Name: X; name: 12345; name of the project
+
+03. EMAIL AND ONLINE CONTACT
+amina.bello@example.com
+chidi.okafor+test@example.org
+ada_01@example.net
+TEST.USER@EXAMPLE.COM
+Contact: support@example.com; backup: records@example.org
+Invalid controls: user@; @example.com; user@example; user example.com
+
+04. PHONE NUMBERS
+Nigeria phone: +234 803 000 0000
+Nigeria phone: 0803 000 0000
+Nigeria phone: +2348030000000
+UK phone: +44 7700 900123
+UK phone: 07700 900123
+US phone: +1 202-555-0147
+US phone: (202) 555-0147
+US phone: 202.555.0147
+International phone: +14155550123
+International phone: +2348030000000
+Negative controls: 123; 0803; 202-55-0147
+
+05. ADDRESSES AND POSTCODES
+Home address: 12 Example Road, Kaduna, Nigeria
+Residential address: 45 Sample Close, Abuja, Nigeria
+Street address: 123 Test Avenue, Lagos, Nigeria
+Address: 18 Fictional Street, London, UK
+Address: 500 Example Drive, Boston, MA, USA
+Address: 20 Sample Lane, Toronto, Canada
+Address: 7 Example Crescent, Berlin, Germany
+ZIP: 02108
+ZIP code: 10001-1234
+Postal code: 90210
+UK postcode: SW1A 1AA
+UK postcode: EC1A 1BB
+Canada postal code: K1A 0B1
+Canada postal code: M5V 3L9
+Negative controls: 1234; SW1A; K1A; 12345-123
+
+06. NIGERIAN GOVERNMENT IDENTIFIERS
+NIN: 00000000000
+National Identification Number: 12345678901
+BVN: 00000000000
+BVN: 98765432109
+TIN: 12345678901
+Tax Identification Number: 12345678901234
+Passport number: A00000000
+Passport no.: B12345678
+National ID number: NG-TEST-123456
+Negative controls: NIN: 1234567890; BVN: 123456789012; TIN: 123
+
+07. US AND OTHER GOVERNMENT IDENTIFIERS
+SSN: 000-00-0000
+SSN: 123-45-6789
+EIN: 12-3456789
+ITIN: 900-12-3456
+Tax ID: 123-45-6789
+Driver license number: TEST-123456
+Driving licence no.: AB123456C
+National ID: TEST-12345678
+Government ID: ABC123456
+Passport: TEST123456
+UK National Insurance: AB 12 34 56 C
+UK National Insurance: AB123456C
+Negative controls: 12-34-567; AB 12 34 56 Z; 123-4-6789
+
+08. BANKING AND PAYMENT DATA
+Bank account: 0000000000
+Account number: 1234567890
+Account no.: 123456789012
+NUBAN: 0000000000
+Routing number: 000000000
+ABA: 123456789
+SWIFT: TESTNGLA
+BIC: TESTGB2LXXX
+IBAN: GB82 WEST 1234 5698 7654 32
+IBAN: DE89 3704 0044 0532 0130 00
+IBAN: FR76 3000 6000 0112 3456 7890 189
+Card: 4111 1111 1111 1111
+Card: 5555-5555-5555-4444
+Card: 4000000000000002
+Expiry: 12/30; CVV: 000
+Negative controls: 1234 5678; 123456789; 000-00-000
+Note: Some card and IBAN strings are standard illustrative test examples; do not transact.
+
+09. DATES AND BIRTH DATES
+DOB: 1995-04-17
+Date of birth: 17/04/1995
+Birth date: 04/17/1995
+DOB: 17-04-1995
+ISO date: 2026-12-28
+Date: 01/02/2003
+Date: 1/2/03
+Invalid calendar date: 2025-99-99
+Negative controls: 2026; 12/2026; 2026-1-2
+
+10. MEDICAL AND INSURANCE
+Patient name: Amina Bello
+Patient ID: PAT-000123
+MRN: MRN-123456
+Medical record number: MED-000456
+Insurance ID: INS-123456
+Insurance number: POL-000123
+Policy number: POLICY-123456
+Policy ID: P-987654
+Diagnosis: synthetic condition alpha
+Medical condition: test condition beta
+Medication: fictional medication gamma
+Negative controls: hospital opens at 9; medical records are confidential
+
+11. EMPLOYMENT, EDUCATION AND LEGAL
+Employee name: Musa Ibrahim
+Employee ID: EMP-000123
+Employee number: STAFF-12345
+Student ID: STU-123456
+Student number: 2026001234
+Certificate ID: CERT-123456
+Certificate number: EDU-123456
+Case number: CASE-2026-001
+Case ID: LEG-123456
+Salary: NGN 4500000
+Annual income: USD 72000
+Negative controls: employee handbook; student orientation; case study
+
+12. VEHICLES
+License plate: KAD-123-AB
+Registration plate: ABC-123-DE
+VIN: 1HGCM82633A000000
+Vehicle identification number: TEST1234567890123
+Negative controls: VIN: ABC; registration plate: ; vehicle model: sedan
+
+13. CREDENTIALS AND SECRETS – NONFUNCTIONAL
+Username: test_user_01
+User ID: demo_account
+Password: Synthetic-Only-NotARealPassword!
+Passphrase: sample-only purple paper lantern
+API key: demo_key_not_a_real_secret_123456
+Access token: demo_token_000000000000
+Secret key: fake_secret_for_testing_only
+Bearer demo.token.not.valid.0000
+Negative controls: password reset; API key documentation; username: 
+
+14. NETWORK AND TECHNICAL IDENTIFIERS
+IPv4: 192.0.2.1
+IPv4: 198.51.100.42
+IPv4: 203.0.113.254
+MAC address: 02:00:00:00:00:01
+MAC address: 02-00-00-00-00-02
+UUID: 123e4567-e89b-12d3-a456-426614174000
+URL: https://example.com/profile?id=12345
+URL: https://example.org/reset?token=demo_only
+Social handle: @synthetic_user
+Negative controls: 999.999.999.999; 192.0.2; @; https://
+
+15. SENSITIVE CHARACTERISTICS – FICTIONAL ATTRIBUTES
+Religion: example belief group
+Ethnicity: fictional group alpha
+Sexual orientation: example value
+Political affiliation: fictional party beta
+Negative controls: religion textbook; political science; ethnicity field omitted
+
+16. INTERNAL REFERENCES AND MASKED DATA
+Confidential reference: CONF-123456
+Internal reference: INT-2026-001
+Project reference: PRJ-34567
+Masked identifier: XX-1234
+Masked identifier: **5678
+Account number: 1234567890
+Last four digits: 7890
+Negative controls: ****; XXXX; 1234
+
+17. MIXED RECORDS – MULTIPLE ENTITIES
+Full name: Amina Bello; Email: amina.bello@example.com; NIN: 00000000000; BVN: 00000000000
+Patient name: Chidi Okafor; Patient ID: PAT-000123; DOB: 1995-04-17; Diagnosis: synthetic condition alpha
+Employee name: Adaeze Musa; Employee ID: EMP-000123; Salary: NGN 4500000
+Full name: James Carter; SSN: 000-00-0000; ZIP: 02108; Phone: 202-555-0147
+Name: Jean-Luc Martin; Passport: TEST123456; Email: jean@example.org
+Project reference: PRJ-12345; Internal reference: INT-001; Username: demo_user
+
+18. STRUCTURED AND DELIMITED RECORDS
+name=Amina Bello; email=amina@example.com; NIN=00000000000
+{"full name":"Amina Bello","email":"amina@example.com","DOB":"1995-04-17"}
+{"patient id":"PAT-123","MRN":"MED-123","diagnosis":"synthetic condition"}
+Name,Email,Employee ID
+Amina Bello,amina@example.com,EMP-123456
+Chidi Okafor,chidi@example.org,EMP-654321
+Full name: Amina Bello
+Home address: 12 Example Road, Kaduna, Nigeria
+Phone: +2348030000000
+Email: amina@example.com
+
+19. WHITESPACE, CASE AND PUNCTUATION
+nin: 00000000000
+NIN : 00000000000
+BVN#00000000000
+DOB=1995-04-17
+EMAIL: TEST.USER@EXAMPLE.COM
+Project: prj-12345
+Email: (amina@example.com).
+Contact <amina@example.com>
+Phone: [+2348030000000]
+Full name:   Amina   Bello
+Employee ID: EMP-123; Student ID: STU-456
+
+20. UNICODE AND OCR-LIKE INPUT
+Full name: José García
+Full name: Chiamaka Nwosu
+Full name: محمد علي
+Full name: 张伟
+Email: amina＠example.com
+NIN: ０００００００００００
+NIN: 00000 000000
+Phone: +234 803 000 0000
+Project: PRJ–12345
+DOB: 1995–04–17
+OCR sample: NlN: 00000000000
+OCR sample: BVN: O0000000000
+These variants may require Unicode normalization or OCR correction before matching.
+
+21. BOUNDARIES AND OVERLAPS
+NIN: 00000000000; account number: 1234567890
+Passport number: A00000000
+DOB: 1995-04-17
+URL: https://example.com/user?email=amina@example.com
+Bearer demo.token.12345678
+Card: 4111 1111 1111 1111
+PRJ-1234 PRJ-12345 PRJ-123456
+prefixPRJ-1234 PRJ-1234suffix
+PRJ-1234,PRJ-5678;PRJ-9012
+
+22. NEGATIVE CONTROLS AND ORDINARY TEXT
+The meeting is scheduled for Monday in the main conference room.
+The project has 42 tasks and a budget of 2500 units.
+Please review the privacy policy and the public documentation.
+The street is quiet and the office is closed.
+The report contains no personal information.
+A sample number is 1234567.
+The word password appears in this sentence.
+A name is not supplied here.
+
+23. EXPECTED OUTPUT EXAMPLES
+Input: Email: amina@example.com
+Illustrative output: Email: [EMAIL]
+Input: NIN: 00000000000
+Illustrative output: NIN: [NIN]
+Input: Full name: Amina Bello
+Illustrative output: Full name: [PERSON]
+Input: PRJ-12345
+Illustrative output: [PROJECT_REFERENCE]
+Input: The meeting starts at noon.
+Illustrative output: The meeting starts at noon.
+These outputs are illustrative; a label-inclusive matcher may replace the entire field.
+
+24. REPEATED AND ADJACENT VALUES
+amina@example.com amina@example.com
+PRJ-1234;PRJ-1234;PRJ-1234
+NIN: 00000000000
+NIN: 00000000000
+Email: amina@example.com; Phone: +2348030000000
+
+25. TEST EVALUATION CHECKLIST
+[ ] All expected sensitive values detected.
+[ ] Unrelated text remains unchanged.
+[ ] Repeated matches are all processed.
+[ ] Overlapping matches resolve by configured priority.
+[ ] No sensitive value remains in logs or exported results.
+[ ] Browser and JavaScript sandbox produce consistent results.
+[ ] Unicode and malformed inputs are handled according to policy.
+[ ] Negative controls are not incorrectly redacted.
+[ ] Masked values are handled according to policy.
+[ ] Export preserves line breaks and UTF-8 characters.
+
+END OF SYNTHETIC DATASET
