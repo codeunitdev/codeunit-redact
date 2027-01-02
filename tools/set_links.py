@@ -19,6 +19,6 @@ for browser in ('chrome', 'firefox'):
     cfg.write_text(t)
     with zipfile.ZipFile(root / f'extension/codeunit-redact-3.0.1-{browser}.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(d.rglob('*')):
-            if f.is_file():
+            if f.is_file() and f.suffix != '.zip':
                 z.write(f, f.relative_to(d))
 print('Done.')

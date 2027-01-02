@@ -58,7 +58,7 @@
       toast.id = '__redactai_toast__';
       toast.style.cssText = [
         'position:fixed', 'bottom:24px', 'right:24px', 'z-index:2147483647', 'max-width:360px',
-        'background:#15171A', 'color:#fff', 'padding:14px 20px', 'border-radius:8px', 'border-left:6px solid #E4572E',
+        'background:#15171A', 'color:#fff', 'padding:14px 20px', 'border-radius:2px', 'border-left:6px solid #EDBE4F',
         'font:600 16px -apple-system,Segoe UI,Roboto,sans-serif', 'line-height:1.4', 'box-shadow:0 6px 20px rgba(0,0,0,.3)',
         'transition:opacity .3s',
       ].join(';');

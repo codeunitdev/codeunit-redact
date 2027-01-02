@@ -3,21 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <title>CodeUnit Redact</title>
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <img src="icons/icon48.png" alt="" class="brand-icon">
-        <div>
-          <div class="brand-title">CodeUnit Redact</div>
-          <div class="brand-sub">Your data stays local. Always.</div>
-        </div>
+        <img src="icons/wordmark.png" alt="codeunit;">
+        <span class="brand-title">Redact</span>
       </div>
       <button id="helpBtn" class="icon-btn" title="Help">?</button>
       <button id="settingsBtn" class="icon-btn" title="Settings">Settings</button>
     </header>
+    <p class="brand-sub">Your data stays local. Always.</p>
 
     <main class="content">
       <section class="panel">
@@ -67,7 +66,7 @@
     <footer class="footer">
       <div class="footer-line">Love CodeUnit Redact?</div>
       <div class="row">
-        <a class="btn ghost" id="donateLink" target="_blank" rel="noopener">❤️ Donate</a>
+        <a class="btn ghost" id="donateLink" target="_blank" rel="noopener">Donate</a>
         <a class="btn ghost" id="courseLink" target="_blank" rel="noopener">Free AI Safety Manual</a>
       </div>
     </footer>
@@ -78,5 +77,6 @@
   <script src="config.js"></script>
   <script src="src/redactor.js"></script>
   <script src="popup.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>

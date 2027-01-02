@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <title>CodeUnit Redact Settings</title>
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="options.css">
 </head>
 <body>
   <div class="wrap">
-    <h1>CodeUnit Redact Settings</h1>
+    <div class="page-head">
+      <img src="icons/wordmark.png" alt="codeunit;">
+      <h1>Redact settings</h1>
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="templates">Templates</button>
@@ -114,6 +118,14 @@
     </section>
 
     <section class="tab-panel" id="tab-advanced">
+      <div class="field-row">
+        <label for="themeSelect">Appearance</label>
+        <select id="themeSelect">
+          <option value="system">Follow system setting</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
       <label class="switch-row">
         <input type="checkbox" id="donationBanner">
         Show donation banner in popup
@@ -182,12 +194,13 @@
     </section>
 
     <p class="hint">Made by <a href="https://codeunit.org" target="_blank" rel="noopener">CodeUnit Technologies Limited</a> · contact@codeunit.org</p>
-    <div id="saveToast" class="toast" hidden>Saved ✓</div>
+    <div id="saveToast" class="toast" hidden>Saved</div>
   </div>
   <script src="lib/browser-polyfill.js"></script>
   <script src="lib/compromise.js"></script>
   <script src="src/redactor.js"></script>
   <script src="config.js"></script>
   <script src="options.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>
